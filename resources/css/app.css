@@ -1,0 +1,90 @@
+@import "tailwindcss";
+@import "fonts.css";
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Calypso', serif;
+    --font-serif: 'Advent Pro', sans-serif;
+    --color-*: initial;
+    --color-light: #F7F5F0;
+    --color-light-green: #CED8B5;
+    --color-green: #818B69;
+    --color-red: #810100;
+    --color-gray: #31302E;
+    --color-black: #000000;
+}
+
+@layer components {
+    h1 {
+        color: var(--color-black);
+        font-family: var(--font-sans);
+        font-size: clamp(calc(17vw - 10rem), 8vw, 6rem);
+        text-justify: inter-word;
+        word-break: break-word;
+        white-space: nowrap;
+        text-align-last: justify;
+        hyphens: auto;
+        width: 100%;
+        display: grid;
+        justify-content: center;
+        position: absolute;
+    }
+    .font-brand {
+        font-family: var(--font-sans);
+    }
+    .square::after {
+        content: '';
+        @apply block absolute top-0 -right-1 w-[95.5%] h-full bg-light-green/40 pt-10 z-0;
+    }
+    .rect::after {
+        content: '';
+        @apply block absolute -top-23 -right-20 w-96 h-[90%] bg-light-green/40 pt-10 z-0;
+    }
+    .contact::after {
+        content: '';
+        @apply block absolute left-[460px] top-13 w-5 h-5 rounded-full bg-red z-10;
+    }
+    .catalog::after {
+        content: '';
+        @apply block absolute -right-10 top-13 w-5 h-5 rounded-full bg-red z-10;
+    }
+    body, html {
+        font-family: var(--font-serif);
+        background-color: var(--color-light);
+        color: var(--color-gray);
+    }
+    #doc {
+        & h3 {
+            @apply text-3xl font-bold mb-4 mt-10
+        }
+        & h4 {
+            @apply text-2xl font-bold mb-4 mt-10
+        }
+        & ul {
+            @apply grid mb-10
+        }
+        & em {
+            color: #999;
+        }
+        & p {
+            @apply mb-4
+        }
+        & table {
+            @apply w-full text-left text-lg my-10;
+            & tr {
+                @apply border;
+                & th {
+                    @apply border px-3 py-0;
+                }
+            }
+            & tr td {
+                @apply px-3 py-0 font-medium border;
+            }
+            
+        }
+    }
+
+}
